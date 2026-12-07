@@ -1,0 +1,1003 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #f7f3eb;
+  --white: #fff;
+  --cream: #eee5d5;
+  --brown: #34271f;
+  --muted: #82776d;
+  --orange: #d9773b;
+  --orange-dark: #b95b27;
+  --border: #e5dbcc;
+  --green: #477765;
+  --radius: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--brown);
+  font-family: 'Nunito', sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 15px 6%;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  background: var(--brown);
+  color: #f6ca70;
+  border-radius: 9px;
+  font-size: 24px;
+}
+
+.brand-text {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+}
+
+.brand-text span {
+  color: var(--orange);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+nav a {
+  padding: 10px 12px;
+  color: #64584f;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+  background: #f8e9d9;
+  color: var(--orange-dark);
+}
+
+.login-btn {
+  padding: 11px 17px;
+  color: white;
+  background: var(--orange);
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.login-btn:hover,
+.btn-primary:hover {
+  background: var(--orange-dark);
+}
+
+.menu-toggle {
+  display: none;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-size: 21px;
+}
+
+/* AREA UTAMA */
+#app {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 30px auto 55px;
+  padding: 0 24px;
+}
+
+/* BERANDA */
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 30px;
+  padding: 42px;
+  background: var(--brown);
+  color: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.hero-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 6px 10px;
+  background: #584031;
+  color: #f6c977;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  margin-bottom: 14px;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #f2b76c;
+}
+
+.hero p {
+  max-width: 480px;
+  margin-bottom: 23px;
+  color: #e4d8cc;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-art {
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  background: #49372b;
+  border: 1px solid #655044;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.hero-art .big-bolt {
+  color: #f3c66e;
+  font-size: 100px;
+  line-height: 1.1;
+}
+
+.hero-art p {
+  margin: 12px 0 0;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* TOMBOL */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  color: white;
+  background: var(--orange);
+}
+
+.btn-light {
+  color: var(--brown);
+  background: white;
+}
+
+.btn-light:hover {
+  background: var(--cream);
+}
+
+/* JUDUL BAGIAN */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 32px 0 18px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.section-heading p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.text-link {
+  color: var(--orange-dark);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* PENCARIAN GAME */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 8px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.search-box button {
+  padding: 10px 17px;
+  color: white;
+  background: var(--orange);
+  border: none;
+  border-radius: 7px;
+  font-weight: 900;
+}
+
+/* KARTU GAME */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 15px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.game-card:hover {
+  border-color: #d6a27b;
+  transform: translateY(-3px);
+}
+
+.game-cover {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 145px;
+  margin-bottom: 13px;
+  background: var(--cream);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.game-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.game-card:hover .game-cover img {
+  transform: scale(1.05);
+}
+
+.game-card h3 {
+  margin-bottom: 5px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.game-card p {
+  margin-bottom: 13px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.game-card .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* JUDUL HALAMAN */
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading .eyebrow {
+  margin-bottom: 7px;
+  color: var(--orange-dark);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.page-heading h1 {
+  margin-bottom: 8px;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.page-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.heading-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  color: #d66f2f !important;
+  background: #fff1e7;
+  border-left: 4px solid #d66f2f;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* LAYOUT DAN PANEL */
+.content-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 22px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 23px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.panel h2 {
+  margin-bottom: 7px;
+  font-size: 19px;
+}
+
+.panel-description {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* FORM */
+.form-grid {
+  display: grid;
+  gap: 17px;
+}
+
+.form-grid label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded3c5;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: var(--brown);
+  outline: none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #f8e6d8;
+}
+
+.form-grid button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* PILIHAN PRODUK */
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.package-option {
+  min-width: 0;
+  padding: 13px;
+  text-align: left;
+  background: white;
+  color: var(--brown);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: 0.2s;
+}
+
+.package-option:hover {
+  border-color: var(--orange);
+}
+
+.package-option strong,
+.package-option span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.package-option strong {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.package-option span {
+  color: var(--orange-dark);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.package-option.selected {
+  padding: 12px;
+  background: #fff4e8;
+  border: 2px solid var(--orange);
+}
+
+/* TOTAL PEMBAYARAN */
+.notice {
+  margin-top: 18px;
+  padding: 13px;
+  background: #fff5e6;
+  border: 1px solid #ecd1a8;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.notice h2 {
+  margin: 4px 0;
+  color: var(--orange-dark);
+}
+
+/* HASIL TRANSAKSI */
+.result {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f0f6ef;
+  border: 1px solid #b7d2b6;
+  border-radius: 9px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.result h3 {
+  margin-bottom: 7px;
+}
+
+.result-error {
+  background: #fff0ed;
+  border-color: #efc2b8;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* LAYANAN DAN ARTIKEL */
+.service-grid,
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-card,
+.article-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.service-icon,
+.article-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  background: #f8e9d9;
+  border-radius: 10px;
+  font-size: 25px;
+}
+
+.service-card h3,
+.article-card h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.service-card p,
+.article-card p {
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.service-card .btn {
+  width: 100%;
+}
+
+/* DAFTAR HARGA JOKI */
+.price-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #fffdfa;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.price-row span {
+  color: var(--muted);
+}
+
+.price-row strong {
+  color: var(--orange-dark);
+  text-align: right;
+}
+
+/* METODE PEMBAYARAN */
+.payment-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 12px;
+  background: #fffdfa;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.payment-option:hover {
+  border-color: var(--orange);
+}
+
+.payment-option:has(input:checked) {
+  padding: 11px;
+  background: #fff4e8;
+  border: 2px solid var(--orange);
+}
+
+.payment-option input {
+  flex: 0 0 auto;
+  accent-color: var(--orange);
+}
+
+.payment-option img {
+  width: 48px;
+  height: 32px;
+  flex: 0 0 48px;
+  object-fit: contain;
+}
+
+.payment-option span {
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+/* DASHBOARD TRANSAKSI */
+.dashboard-orders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.dashboard-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 5px 18px rgba(52, 39, 31, 0.04);
+}
+
+.dashboard-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  background: #f8e9d9;
+  border-radius: 11px;
+  font-size: 23px;
+}
+
+.dashboard-card p {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.dashboard-card h2 {
+  margin: 0;
+  color: var(--brown);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.transaction-search,
+.order-list-panel {
+  margin-bottom: 22px;
+}
+
+/* DAFTAR PESANAN */
+.order-list-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.order-list-heading .panel-description {
+  margin-bottom: 0;
+}
+
+.order-count {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  color: var(--orange-dark);
+  background: #fff1e7;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.order-list {
+  display: grid;
+  gap: 11px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px;
+  background: #fffdfa;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.order-item-info,
+.order-item-price {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.order-item-info strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.order-item-info span,
+.order-item-info small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.order-item-price {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.order-item-price strong {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.status-pending {
+  color: #986300;
+  background: #fff1cf;
+}
+
+.status-success {
+  color: #276749;
+  background: #e0f3e7;
+}
+
+.order-detail-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.transaction-note {
+  margin-top: 3px;
+}
+
+/* PESANAN KOSONG */
+.empty-state {
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state-icon {
+  margin-bottom: 8px;
+  font-size: 36px;
+}
+
+details {
+  margin-top: 8px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+  background: white;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: auto;
+  padding: 25px 24px;
+}
+
+.footer-brand {
+  margin-bottom: 12px;
+}
+
+.footer-inner > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-small {
+  margin-top: 12px;
+  font-size: 12px !important;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1000px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .login-btn {
+    display: none;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 12px;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 700px) {
+  #app {
+    margin-top: 22px;
+    padding: 0 16px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+  }
+
+  .hero-art {
+    min-height: 160px;
+  }
+
+  .hero-art .big-bolt {
+    font-size: 65px;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .content-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .service-grid,
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .dashboard-orders {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .dashboard-card {
+    padding: 15px;
+  }
+
+  .dashboard-card h2 {
+    font-size: 22px;
+  }
+
+  .order-item {
+    flex-wrap: wrap;
+  }
+
+  .order-item-info {
+    flex: 1 1 45%;
+  }
+
+  .order-item-price {
+    flex: 1 1 40%;
+  }
+
+  .order-detail-btn {
+    width: 100%;
+  }
+
+  .payment-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* RESPONSIVE HP KECIL */
+@media (max-width: 380px) {
+  .brand-text {
+    font-size: 17px;
+  }
+
+  .game-card {
+    padding: 10px;
+  }
+
+  .game-card h3 {
+    font-size: 13px;
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-list-heading {
+    flex-direction: column;
+  }
+}
